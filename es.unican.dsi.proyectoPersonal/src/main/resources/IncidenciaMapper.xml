@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="es.unican.dsi.proyectoPersonal.dao.mappers.IncidenciaMapper">
+
+    <delete id="deleteIncidencia">
+        DELETE FROM "Schema"."INCIDENCIA" WHERE ID_INCIDENCIA = #{id}
+    </delete>
+
+    <select id="buscarIncidenciasDinamico" parameterType="map" resultType="es.unican.dsi.proyectoPersonal.model.Incidencia">
+        SELECT ID_INCIDENCIA as idIncidencia, FECHA_HORA as fechaHora, DESCRIPCION as descripcion
+        FROM "Schema"."INCIDENCIA"
+        <where>
+            <if test="idCiudadano != null">
+                ID_CIUDADANO = #{idCiudadano}
+            </if>
+            <if test="texto != null">
+                AND DESCRIPCION LIKE '%' + #{texto} + '%'
+            </if>
+        </where>
+    </select>
+</mapper>

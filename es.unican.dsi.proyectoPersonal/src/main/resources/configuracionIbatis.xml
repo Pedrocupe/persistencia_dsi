@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<!-- Para usar nombres cortos en los tipos -->
+	<typeAliases>
+		<package name="es.unican.dsi.proyectoPersonal.model" />
+	</typeAliases>
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC" />
+			<dataSource type="POOLED">
+				<property name="driver" value="com.microsoft.sqlserver.jdbc.SQLServerDriver" />
+				<property
+					name="url"
+					value="jdbc:sqlserver://localhost:1433;databaseName=ProyectoPersonal;encrypt=true;trustServerCertificate=true;" />
+				<property name="username" value="sa" />
+				<property name="password" value="3285" />
+			</dataSource>
+		</environment>
+	</environments>
+	<mappers>
+    	<mapper resource="CiudadanoMapper.xml" />
+    	<mapper resource="IncidenciaMapper.xml" />
+	</mappers>
+</configuration>

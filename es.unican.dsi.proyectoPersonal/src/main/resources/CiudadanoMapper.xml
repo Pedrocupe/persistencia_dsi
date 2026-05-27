@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="es.unican.dsi.proyectoPersonal.dao.mappers.CiudadanoMapper">
+
+    <resultMap id="ciudadanoResult" type="es.unican.dsi.proyectoPersonal.model.Ciudadano">
+        <id property="idCiudadano" column="ID_CIUDADANO"/>
+        <result property="nombre" column="NOMBRE"/>
+        <result property="apellido1" column="APELLIDO1"/>
+        <result property="email" column="EMAIL"/>
+        <collection property="reportes" ofType="es.unican.dsi.proyectoPersonal.model.Incidencia">
+            <id property="idIncidencia" column="ID_INCIDENCIA"/>
+            <result property="descripcion" column="DESCRIPCION"/>
+            <result property="fechaHora" column="FECHA_HORA"/>
+        </collection>
+    </resultMap>
+
+   <insert id="insertCiudadano" parameterType="es.unican.dsi.proyectoPersonal.model.Ciudadano">
+        INSERT INTO "Schema"."CIUDADANO" (ID_CIUDADANO, NOMBRE, APELLIDO1, APELLIDO2, DNI_CIUDADANO, TELEFÓNO, EMAIL, contrasena_cifrada)
+        VALUES (#{idCiudadano}, #{nombre}, #{apellido1}, #{apellido2}, #{dniCiudadano}, #{telefono}, #{email}, encryptbypassphrase('ClaveAyuntamiento2026', #{contrasena}))
+    </insert>
+
+    <select id="selectCiudadanoConReportes" resultMap="ciudadanoResult">
+        SELECT c.*, i.ID_INCIDENCIA, i.DESCRIPCION, i.FECHA_HORA
+        FROM "Schema"."CIUDADANO" c
+        LEFT JOIN "Schema"."INCIDENCIA" i ON c.ID_CIUDADANO = i.ID_CIUDADANO
+        WHERE c.ID_CIUDADANO = #{id}
+    </select>
+</mapper>
